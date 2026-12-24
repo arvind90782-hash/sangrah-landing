@@ -25,7 +25,7 @@
     <!-- Floating Top Navbar -->
     <header class="navbar-wrap">
       <nav class="navbar" aria-label="Primary navigation">
-        <a href="#top" class="brand">
+        <a href="#main-site" class="brand">
           <img
             src="assets/images/kvs_emblem.jpg"
             alt="Kendriya Vidyalaya Sangathan Emblem"
@@ -38,6 +38,7 @@
         </a>
 
         <div class="nav-links">
+          <a href="#main-site">Overview</a>
           <a href="#features">Features</a>
           <a href="#subjects">Notebooks</a>
           <a href="#how-to-install">Install</a>
@@ -69,7 +70,143 @@
       </nav>
     </header>
 
-    <main id="top" class="page">
+    <!-- =========================================================
+         3D GSAP SCROLL-TRIGGERED INTRO EXPERIENCE (GEMINI AURORA)
+         ========================================================= -->
+    <section id="story-stage" class="story-stage" aria-label="Interactive Sangrah Welcome">
+      <div class="story-sticky">
+        <!-- Expanding Dot -> Full-Screen Gemini Aurora Circle -->
+        <div class="aurora-dot-layer" aria-hidden="true">
+          <div class="aurora-orbit aurora-orbit-top"></div>
+          <div class="aurora-orbit aurora-orbit-bottom"></div>
+          <div id="intro-dot" class="intro-dot"></div>
+        </div>
+
+        <!-- ACT 1: iPhone-style word-by-word Namashkar -->
+        <div class="story-act story-act-1">
+          <div class="story-badge">
+            <span class="gemini-spark" aria-hidden="true"></span>
+            <span>PM SHRI KV New Cantt · Class 5E</span>
+          </div>
+
+          <h1 class="story-greeting">
+            <span class="word-3d js-s1-word">Namashkar</span>
+            <span class="word-3d gemini-text js-s1-word js-visitor-name">Dost</span><span class="word-3d gemini-text js-s1-word">!</span>
+          </h1>
+
+          <p class="story-sub-line">
+            <span class="word-3d js-s1-sub">Welcome</span>
+            <span class="word-3d js-s1-sub">to</span>
+            <span class="word-3d js-s1-sub">your</span>
+            <span class="word-3d js-s1-sub">smarter</span>
+            <span class="word-3d js-s1-sub">Class 5E</span>
+            <span class="word-3d js-s1-sub">notebook.</span>
+          </p>
+
+          <button type="button" class="name-chip-btn js-edit-name" title="Change greeting name">
+            <span class="js-name-hint">Personalize name</span>
+            <span aria-hidden="true">✎</span>
+          </button>
+
+          <div class="scroll-cue" aria-hidden="true">
+            <span class="scroll-cue-text">Scroll slowly</span>
+            <span class="scroll-cue-pill">
+              <span class="scroll-cue-dot"></span>
+            </span>
+          </div>
+        </div>
+
+        <!-- ACT 2: Full-Screen Iris Circle Bridge -->
+        <div class="story-act story-act-2">
+          <div class="iris-center-copy">
+            <span class="iris-kicker js-s2-item">ONE UNIFIED PLATFORM</span>
+            <h2 class="iris-title js-s2-item">
+              Introducing <span class="gemini-text-light">संग्रह Sangrah</span>
+            </h2>
+            <p class="iris-sub js-s2-item">
+              App &amp; Website working together in real time.
+            </p>
+          </div>
+        </div>
+
+        <!-- ACT 3: 3D Floating App & Website Showcase -->
+        <div class="story-act story-act-3">
+          <div class="showcase-3d-grid">
+            <div class="showcase-3d-card showcase-app js-s3-card-left">
+              <div class="showcase-top">
+                <img src="assets/images/kvs_emblem.jpg" alt="Sangrah App Emblem" class="showcase-logo" />
+                <div>
+                  <span class="showcase-pill">Android App</span>
+                  <h3>Sangrah Mobile</h3>
+                </div>
+              </div>
+              <div class="showcase-img-wrap">
+                <img src="assets/images/upload_preview.webp" alt="Sangrah App Preview" class="showcase-img" />
+              </div>
+              <p>Snap up to 60 notebook pages, read smoothly, and get instant class updates.</p>
+              <a
+                href="https://github.com/arvind90782-hash/Sangrah-app/releases/download/v1.0.18/Sangrah-v1.0.18.apk"
+                download="Sangrah-v1.0.18.apk"
+                class="showcase-action js-apk-download"
+              >
+                Download APK (<span class="js-apk-version">v1.0.18</span>) →
+              </a>
+            </div>
+
+            <div class="showcase-3d-card showcase-web js-s3-card-right">
+              <div class="showcase-top">
+                <img src="assets/images/kvs_emblem.jpg" alt="Sangrah Web Portal Emblem" class="showcase-logo" />
+                <div>
+                  <span class="showcase-pill pill-blue">Web Portal</span>
+                  <h3>sangrah-portal.vercel.app</h3>
+                </div>
+              </div>
+              <div class="showcase-img-wrap">
+                <img src="assets/images/user_school_hero.png" alt="KV New Cantt Prayagraj" class="showcase-img" />
+              </div>
+              <p>Open on any laptop, tablet, or phone — same chapters, continuous pages, 1-tap PDF.</p>
+              <a
+                href="https://sangrah-portal.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="showcase-action action-blue"
+              >
+                Launch Website ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACT 4: Thanks Moment -->
+        <div class="story-act story-act-4">
+          <div class="thanks-wrap">
+            <span class="thanks-spark" aria-hidden="true">✦</span>
+            <h2 class="thanks-title">
+              <span class="word-3d js-s4-word">Thanks</span>
+              <span class="word-3d js-s4-word">for</span>
+              <span class="word-3d gemini-text-light js-s4-word">exploring</span>
+              <span class="word-3d gemini-text-light js-s4-word">Sangrah.</span>
+            </h2>
+            <p class="thanks-sub js-s4-sub">
+              Built with care for Class 5E by <strong>Nishant Singh</strong> · Scroll down to download &amp; explore.
+            </p>
+          </div>
+        </div>
+
+        <!-- Skip / Jump to main site button -->
+        <a href="#main-site" class="skip-intro-btn">Skip intro ↓</a>
+
+        <!-- Thin Scroll Progress Line -->
+        <div class="story-progress-track" aria-hidden="true">
+          <div id="story-progress-fill" class="story-progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         NORMAL CLEAN LIGHT BENTO WEBSITE
+         ========================================================= -->
+    <main id="main-site" class="page">
       <!-- HERO BENTO GRID -->
       <section class="hero-bento" aria-label="Hero showcase">
         <!-- Main Hero Card -->
@@ -79,10 +216,10 @@
             <span>Class 5E · PM SHRI KV New Cantt, Prayagraj</span>
           </div>
 
-          <h1 class="hero-title">
+          <h2 class="hero-title">
             Your Class 5E Digital Notebook,<br />
-            <span class="accent-text">on App &amp; Web.</span>
-          </h1>
+            <span class="gemini-text-maroon">on App &amp; Web.</span>
+          </h2>
 
           <p class="hero-subtitle">
             Browse neat subject-wise notebook pages, download full chapter PDFs, upload daily classwork photos in seconds, and stay synced — clean, fast, and built for our class.
@@ -170,7 +307,7 @@
         <!-- Web Portal Card -->
         <article class="bento-card bento-lavender web-card reveal">
           <div class="card-kicker">USE IN ANY BROWSER</div>
-          <h2 class="card-title-sm">Sangrah Web Portal</h2>
+          <h3 class="card-title-sm">Sangrah Web Portal</h3>
           <p class="card-desc">
             No install needed on laptop, tablet, or desktop. Same notebooks, daily work, and PDF reader.
           </p>
@@ -215,7 +352,6 @@
         </div>
 
         <div class="features-bento">
-          <!-- Large Upload Feature -->
           <article class="bento-card feature-wide reveal">
             <div class="feature-copy">
               <div class="icon-badge badge-maroon">
@@ -243,7 +379,6 @@
             </div>
           </article>
 
-          <!-- Reader & PDF -->
           <article class="bento-card bento-sky reveal">
             <div class="icon-badge badge-blue">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -257,7 +392,6 @@
             </p>
           </article>
 
-          <!-- Scoreboard & Profiles -->
           <article class="bento-card bento-lavender reveal">
             <div class="icon-badge badge-purple">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -275,7 +409,6 @@
             </p>
           </article>
 
-          <!-- Campus Image Feature -->
           <article class="bento-card media-feature reveal">
             <img
               src="assets/images/kvs_campus.jpg"
@@ -287,7 +420,6 @@
             </div>
           </article>
 
-          <!-- Synced Experience -->
           <article class="bento-card bento-mint reveal">
             <div class="icon-badge badge-green">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -301,7 +433,6 @@
             </p>
           </article>
 
-          <!-- Archive Image Feature -->
           <article class="bento-card feature-wide feature-reverse reveal">
             <div class="feature-copy">
               <div class="icon-badge badge-gold">
@@ -332,7 +463,7 @@
         </div>
       </section>
 
-      <!-- SUBJECTS SHOWCASE (Real Images from App & Website) -->
+      <!-- SUBJECTS SHOWCASE -->
       <section id="subjects" class="section">
         <div class="section-head reveal">
           <span class="section-kicker">CLASS 5E NOTEBOOKS</span>
@@ -520,9 +651,27 @@
       </div>
     </footer>
 
+    <!-- Personalize Name Modal (zero auth, local only) -->
+    <div id="name-modal" class="name-modal" hidden>
+      <div class="name-modal-card" role="dialog" aria-modal="true" aria-labelledby="name-modal-title">
+        <h3 id="name-modal-title">Personalize your greeting</h3>
+        <p>Enter your first name to see it in the Namashkar animation (saved only on this device).</p>
+        <form id="name-form">
+          <input id="name-input" type="text" maxlength="28" placeholder="e.g. Aarav" autocomplete="given-name" />
+          <div class="name-modal-actions">
+            <button type="button" class="btn btn-ghost js-close-name">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Name</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <!-- Subtle Toast Notification -->
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="app.js"></script>
+    <!-- GSAP + ScrollTrigger (buttery GPU-composited scroll choreography) -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="app.js" defer></script>
   </body>
 </html>
