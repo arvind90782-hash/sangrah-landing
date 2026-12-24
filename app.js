@@ -1,7 +1,7 @@
 (() => {
   const RELEASE_REPO = 'arvind90782-hash/Sangrah-app';
-  const FALLBACK_VERSION = 'v1.0.18';
-  const FALLBACK_APK_NAME = 'Sangrah-v1.0.18.apk';
+  const FALLBACK_VERSION = 'v1.0.19';
+  const FALLBACK_APK_NAME = 'Sangrah-v1.0.19.apk';
   const FALLBACK_APK_URL = `https://github.com/${RELEASE_REPO}/releases/download/${FALLBACK_VERSION}/${FALLBACK_APK_NAME}`;
   const FALLBACK_SIZE_BYTES = 20630592;
   const CONTACT_PHONE = '+91 9277072409';
@@ -43,11 +43,7 @@
     toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
   }
 
-  // -------------------------------------------------------
-  // Smart non-login visitor name detection (privacy-safe)
-  // Order: ?name= / ?user= URL param -> saved localStorage -> "Dost"
-  // (Browsers never allow silently reading Gmail without sign-in.)
-  // -------------------------------------------------------
+  // Automatic privacy-safe visitor name detection (browsers block silently reading Gmail/Chrome profile without OAuth)
   function sanitizeName(raw) {
     if (!raw || typeof raw !== 'string') return '';
     return raw.trim().replace(/[<>{}"'`]/g, '').slice(0, 28);
@@ -69,60 +65,12 @@
     return 'Dost';
   }
 
-  function applyVisitorName(name) {
-    const clean = sanitizeName(name) || 'Dost';
-    document.querySelectorAll('.js-visitor-name').forEach((el) => {
-      el.textContent = clean;
-    });
-    const hint = document.querySelector('.js-name-hint');
-    if (hint) {
-      hint.textContent = clean === 'Dost' ? 'Personalize name' : `Hi, ${clean} · Edit`;
-    }
-  }
-
-  applyVisitorName(detectVisitorName());
-
-  // Personalize name modal
-  const nameModal = document.getElementById('name-modal');
-  const nameInput = document.getElementById('name-input');
-  const nameForm = document.getElementById('name-form');
-
-  document.querySelectorAll('.js-edit-name').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (!nameModal) return;
-      nameInput.value = detectVisitorName() === 'Dost' ? '' : detectVisitorName();
-      nameModal.hidden = false;
-      setTimeout(() => nameInput.focus(), 40);
-    });
+  const visitorName = detectVisitorName();
+  document.querySelectorAll('.js-visitor-name').forEach((el) => {
+    el.textContent = visitorName;
   });
 
-  document.querySelectorAll('.js-close-name').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (nameModal) nameModal.hidden = true;
-    });
-  });
-
-  nameModal?.addEventListener('click', (e) => {
-    if (e.target === nameModal) nameModal.hidden = true;
-  });
-
-  nameForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const next = sanitizeName(nameInput.value) || 'Dost';
-    try {
-      if (next === 'Dost') localStorage.removeItem(VISITOR_KEY);
-      else localStorage.setItem(VISITOR_KEY, next);
-    } catch {
-      // ignore
-    }
-    applyVisitorName(next);
-    nameModal.hidden = true;
-    showToast(`Namashkar ${next}!`);
-  });
-
-  // -------------------------------------------------------
-  // Direct GitHub Release APK updater & download handler
-  // -------------------------------------------------------
+  // Direct GitHub Release APK auto-sync & instant download
   function applyReleaseToDom() {
     document.querySelectorAll('.js-apk-download').forEach((link) => {
       link.setAttribute('href', latest.url);
@@ -195,15 +143,66 @@
   });
 
   // -------------------------------------------------------
-  // GSAP 3D ScrollTrigger Choreography (Gemini Aurora)
+  // Smooth Mouse Pointer Aurora + Magnetic Card Spotlight
+  // -------------------------------------------------------
+  const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (isFinePointer) {
+    const glow = document.getElementById('cursor-glow');
+    const dot = document.getElementById('cursor-dot');
+    let tx = -200, ty = -200;
+    let gx = -200, gy = -200;
+    let dx = -200, dy = -200;
+
+    window.addEventListener('pointermove', (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+      document.body.classList.add('cursor-active');
+    }, { passive: true });
+
+    window.addEventListener('pointerleave', () => {
+      document.body.classList.remove('cursor-active');
+    });
+
+    document.querySelectorAll('a, button, .interactive-target').forEach((el) => {
+      el.addEventListener('pointerenter', () => document.body.classList.add('cursor-hover'));
+      el.addEventListener('pointerleave', () => document.body.classList.remove('cursor-hover'));
+    });
+
+    function animateCursor() {
+      gx += (tx - gx) * 0.1;
+      gy += (ty - gy) * 0.1;
+      dx += (tx - dx) * 0.34;
+      dy += (ty - dy) * 0.34;
+      if (glow) glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
+      if (dot) dot.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+      requestAnimationFrame(animateCursor);
+    }
+    requestAnimationFrame(animateCursor);
+
+    // Subtle 3D tilt + Gemini radial spotlight inside Bento cards
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+        card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+        const rx = (0.5 - py) * 5.2;
+        const ry = (px - 0.5) * 5.2;
+        card.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  // -------------------------------------------------------
+  // GSAP 3D ScrollTrigger Choreography (Intro + Full Site)
   // -------------------------------------------------------
   function initScrollChoreography() {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') {
-      document.querySelectorAll('.story-act-1 .word-3d').forEach((el) => {
-        el.style.opacity = '1';
-        el.style.transform = 'none';
-      });
       return;
     }
 
@@ -211,34 +210,33 @@
     const ScrollTrigger = window.ScrollTrigger;
     gsap.registerPlugin(ScrollTrigger);
 
-    // Subtle iPhone-style entrance on load for Namashkar words
+    // Act 1: Smooth iPhone-style 3D word-by-word entrance
     gsap.from('.js-s1-word', {
-      y: 38,
+      y: 44,
       opacity: 0,
-      rotateX: -48,
-      z: -120,
-      duration: 0.9,
-      stagger: 0.14,
+      rotateX: -52,
+      z: -140,
+      duration: 1.0,
+      stagger: 0.16,
       ease: 'power3.out',
-      clearProps: 'filter',
     });
 
     gsap.from('.js-s1-sub', {
-      y: 22,
+      y: 26,
       opacity: 0,
-      duration: 0.7,
-      stagger: 0.06,
-      delay: 0.35,
+      duration: 0.78,
+      stagger: 0.065,
+      delay: 0.38,
       ease: 'power2.out',
     });
 
-    // Main pinned 3D ScrollTrigger timeline
+    // Extended, buttery-smooth pinned 3D ScrollTrigger timeline
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: '#story-stage',
         start: 'top top',
-        end: '+=3400',
-        scrub: 0.85,
+        end: '+=4200',
+        scrub: 1.0,
         pin: true,
         anticipatePin: 1,
         onUpdate: (self) => {
@@ -248,93 +246,130 @@
       },
     });
 
-    // Gentle aurora drift
-    tl.to('.aurora-orbit-top', { y: 90, scale: 1.25, ease: 'none', duration: 3 }, 0);
-    tl.to('.aurora-orbit-bottom', { y: -90, scale: 1.25, ease: 'none', duration: 3 }, 0);
+    tl.to('.aurora-orbit-top', { y: 120, scale: 1.35, ease: 'none', duration: 4 }, 0);
+    tl.to('.aurora-orbit-bottom', { y: -120, scale: 1.35, ease: 'none', duration: 4 }, 0);
+    tl.to('.aurora-orbit-mid', { scale: 1.8, opacity: 0.45, ease: 'none', duration: 4 }, 0);
 
-    // Act 1 out + hide scroll cue
-    tl.to('.scroll-cue, .name-chip-btn, .story-badge', { opacity: 0, y: -20, duration: 0.4 }, 0.15);
+    // Act 1 exit
+    tl.to('.story-badge', { opacity: 0, y: -24, duration: 0.4 }, 0.15);
     tl.to('.story-act-1 .story-greeting', {
-      scale: 0.88,
-      rotateX: 28,
-      y: -70,
+      scale: 0.86,
+      rotateX: 30,
+      y: -85,
       opacity: 0,
-      duration: 0.7,
+      duration: 0.8,
       ease: 'power2.in',
     }, 0.25);
-    tl.to('.story-act-1 .story-sub-line', { opacity: 0, y: -30, duration: 0.5 }, 0.25);
+    tl.to('.story-act-1 .story-sub-line', { opacity: 0, y: -36, duration: 0.55 }, 0.28);
 
-    // Act 2: Glowing dot rises from bottom -> expands into full-screen Gemini aurora circle
+    // Act 2: Glowing dot rises -> expands into full-screen Gemini circle
     tl.fromTo(
       '#intro-dot',
-      { scale: 0.5, y: '34vh', opacity: 0 },
-      { scale: 2.2, y: '0vh', opacity: 1, duration: 0.55, ease: 'power2.out' },
-      0.35
+      { scale: 0.4, y: '34vh', opacity: 0 },
+      { scale: 2.5, y: '0vh', opacity: 1, duration: 0.65, ease: 'power2.out' },
+      0.4
     );
-    tl.to(
-      '#intro-dot',
-      { scale: 145, duration: 1.15, ease: 'power3.inOut' },
-      0.85
-    );
+    tl.to('#intro-dot', { scale: 155, duration: 1.35, ease: 'power3.inOut' }, 1.0);
 
-    // Introducing Sangrah inside expanded circle
-    tl.set('.story-act-2', { opacity: 1 }, 1.2);
+    tl.set('.story-act-2', { opacity: 1 }, 1.38);
     tl.fromTo(
       '.js-s2-item',
-      { y: 40, opacity: 0, scale: 0.94 },
-      { y: 0, opacity: 1, scale: 1, stagger: 0.14, duration: 0.65, ease: 'power3.out' },
-      1.28
+      { y: 46, opacity: 0, scale: 0.93 },
+      { y: 0, opacity: 1, scale: 1, stagger: 0.15, duration: 0.72, ease: 'power3.out' },
+      1.48
     );
-    tl.to('.story-act-2', { opacity: 0, y: -50, scale: 0.92, duration: 0.55, ease: 'power2.in' }, 2.15);
+    tl.to('.story-act-2', { opacity: 0, y: -60, scale: 0.92, duration: 0.6, ease: 'power2.in' }, 2.55);
 
-    // Act 3: 3D floating App & Web cards
-    tl.set('.story-act-3', { opacity: 1 }, 2.45);
+    // Act 3: 3D App & Website Cards
+    tl.set('.story-act-3', { opacity: 1 }, 2.85);
     tl.fromTo(
       '.js-s3-card-left',
-      { x: -110, y: 60, rotateY: 22, rotateX: 8, opacity: 0, scale: 0.9 },
-      { x: 0, y: 0, rotateY: 0, rotateX: 0, opacity: 1, scale: 1, duration: 0.85, ease: 'power3.out' },
-      2.5
+      { x: -130, y: 70, rotateY: 26, rotateX: 10, opacity: 0, scale: 0.88 },
+      { x: 0, y: 0, rotateY: 0, rotateX: 0, opacity: 1, scale: 1, duration: 0.95, ease: 'power3.out' },
+      2.92
     );
     tl.fromTo(
       '.js-s3-card-right',
-      { x: 110, y: 60, rotateY: -22, rotateX: 8, opacity: 0, scale: 0.9 },
-      { x: 0, y: 0, rotateY: 0, rotateX: 0, opacity: 1, scale: 1, duration: 0.85, ease: 'power3.out' },
-      2.62
+      { x: 130, y: 70, rotateY: -26, rotateX: 10, opacity: 0, scale: 0.88 },
+      { x: 0, y: 0, rotateY: 0, rotateX: 0, opacity: 1, scale: 1, duration: 0.95, ease: 'power3.out' },
+      3.05
     );
-    tl.to('.story-act-3', { opacity: 0, y: -60, scale: 0.92, duration: 0.6, ease: 'power2.in' }, 3.85);
+    tl.to('.story-act-3', { opacity: 0, y: -70, scale: 0.92, duration: 0.68, ease: 'power2.in' }, 4.55);
 
     // Act 4: Thanks word-by-word moment
-    tl.set('.story-act-4', { opacity: 1 }, 4.18);
+    tl.set('.story-act-4', { opacity: 1 }, 4.92);
     tl.fromTo(
       '.js-s4-word',
-      { y: 42, opacity: 0, rotateX: -40 },
-      { y: 0, opacity: 1, rotateX: 0, stagger: 0.14, duration: 0.65, ease: 'power3.out' },
-      4.22
+      { y: 46, opacity: 0, rotateX: -44 },
+      { y: 0, opacity: 1, rotateX: 0, stagger: 0.16, duration: 0.72, ease: 'power3.out' },
+      4.98
     );
-    tl.fromTo(
-      '.js-s4-sub',
-      { y: 20, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.55, ease: 'power2.out' },
-      4.75
-    );
-    // Smooth fade out as user enters normal Bento site
-    tl.to('.story-act-4, #intro-dot', { opacity: 0, duration: 0.55, ease: 'power2.in' }, 5.45);
-  }
+    tl.fromTo('.js-s4-sub', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' }, 5.65);
+    tl.to('.story-act-4, #intro-dot', { opacity: 0, duration: 0.65, ease: 'power2.in' }, 6.45);
 
-  // Smooth scroll reveal for normal Bento site
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
+    // Post-intro Bento scroll animations
+    gsap.utils.toArray('.gsap-head').forEach((head) => {
+      gsap.from(head, {
+        y: 36,
+        opacity: 0,
+        duration: 0.85,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: head, start: 'top 86%', toggleActions: 'play none none reverse' },
       });
-    },
-    { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
-  );
+    });
 
-  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    gsap.utils.toArray('.gsap-card').forEach((card, i) => {
+      gsap.from(card, {
+        y: 44,
+        opacity: 0,
+        scale: 0.96,
+        rotateX: -6,
+        duration: 0.82,
+        delay: (i % 3) * 0.06,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: card, start: 'top 88%', toggleActions: 'play none none reverse' },
+      });
+    });
+
+    gsap.from('.gsap-subject', {
+      y: 50,
+      opacity: 0,
+      scale: 0.92,
+      duration: 0.78,
+      stagger: 0.09,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: '.subjects-grid', start: 'top 84%', toggleActions: 'play none none reverse' },
+    });
+
+    // Subtle parallax inside feature/hero photos
+    gsap.utils.toArray('.gsap-parallax').forEach((img) => {
+      gsap.fromTo(
+        img,
+        { scale: 1.12, yPercent: -5 },
+        {
+          scale: 1.12,
+          yPercent: 5,
+          ease: 'none',
+          scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.9 },
+        }
+      );
+    });
+
+    // Counter animation for "60 pages per upload"
+    document.querySelectorAll('.js-counter').forEach((el) => {
+      const target = parseInt(el.getAttribute('data-target') || '60', 10);
+      const obj = { val: 0 };
+      gsap.to(obj, {
+        val: target,
+        duration: 1.2,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        onUpdate: () => {
+          el.textContent = String(Math.round(obj.val));
+        },
+      });
+    });
+  }
 
   applyReleaseToDom();
   fetchLatestRelease();
