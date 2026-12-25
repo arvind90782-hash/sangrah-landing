@@ -242,56 +242,81 @@
     });
   }
 
+  // Continuous scroll-scrubbed Dynamic Island navbar collapse -> centered dotted circle -> smooth hide
+  function initDynamicIslandNavbar() {
+    const nav = document.querySelector('.navbar');
+    const dot = document.querySelector('.nav-island-dot');
+    if (!nav || !dot) return;
+    const innerEls = nav.querySelectorAll(':scope > .brand, :scope > .nav-links, :scope > .nav-actions');
+
+    const START = 110;
+    const END = 380;
+    const BASE_MAX_W = 1180;
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY || window.pageYOffset || 0;
+      const p = Math.max(0, Math.min(1, (y - START) / (END - START)));
+
+      // Ease smoothly with gentle cubic curve while preserving partial scroll positions
+      const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+
+      // Shrink pill width continuously toward a centered small circle
+      const vw = Math.min(BASE_MAX_W, Math.max(280, window.innerWidth - 40));
+      const targetW = vw + (44 - vw) * eased;
+      nav.style.maxWidth = `${targetW.toFixed(1)}px`;
+      nav.style.paddingLeft = `${(16 * (1 - eased)).toFixed(1)}px`;
+      nav.style.paddingRight = `${(14 * (1 - eased)).toFixed(1)}px`;
+
+      // Fade inner content out early as island narrows
+      const contentOpacity = Math.max(0, Math.min(1, 1 - p * 2.15));
+      const contentScale = 1 - p * 0.14;
+      innerEls.forEach((el) => {
+        el.style.opacity = contentOpacity.toFixed(3);
+        el.style.transform = `scale(${contentScale.toFixed(3)})`;
+      });
+
+      // Center dotted circle appears during mid-collapse, then gently lifts & hides at p = 1
+      let dotOpacity = 0;
+      let dotScale = 0.4;
+      if (p > 0.25 && p < 0.72) {
+        const t = (p - 0.25) / 0.47;
+        dotOpacity = Math.min(1, t * 1.4);
+        dotScale = 0.5 + 0.5 * Math.min(1, t * 1.2);
+      } else if (p >= 0.72) {
+        const t = (p - 0.72) / 0.28;
+        dotOpacity = Math.max(0, 1 - t);
+        dotScale = 1 - t * 0.45;
+      }
+      dot.style.opacity = dotOpacity.toFixed(3);
+      dot.style.transform = `translate(-50%, -50%) scale(${dotScale.toFixed(3)})`;
+
+      // Smoothly hide the outer capsule during the final stretch
+      const navOpacity = p < 0.68 ? 1 : Math.max(0, 1 - (p - 0.68) / 0.32);
+      const navShiftY = p < 0.6 ? 0 : -((p - 0.6) / 0.4) * 18;
+      nav.style.opacity = navOpacity.toFixed(3);
+      nav.style.transform = `translate3d(0, ${navShiftY.toFixed(1)}px, 0)`;
+      nav.style.pointerEvents = p > 0.85 ? 'none' : 'auto';
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+  }
+
   applyReleaseToDom();
   fetchLatestRelease();
   syncLivePortalMedia();
   splitWordsForReveal();
-
-  // Smooth scroll-linked Navbar -> centered dotted circle -> hide below Hero
-  (function initNavbarMorph() {
-    const wrap = document.querySelector('.navbar-wrap');
-    const hero = document.querySelector('.hero-grid');
-    if (!wrap || !hero) return;
-
-    let state = 'open'; // 'open' | 'morphing' | 'collapsed'
-    let hideTimer = null;
-
-    function updateNavOnScroll() {
-      const heroBottom = hero.offsetTop + hero.offsetHeight;
-      const y = window.scrollY || window.pageYOffset || 0;
-      const thresholdMorph = Math.max(220, heroBottom - 160);
-
-      if (y > thresholdMorph) {
-        if (state === 'open') {
-          state = 'morphing';
-          wrap.classList.add('is-morphing');
-          wrap.classList.remove('is-collapsed');
-          if (hideTimer) clearTimeout(hideTimer);
-          hideTimer = setTimeout(() => {
-            if ((window.scrollY || window.pageYOffset || 0) > thresholdMorph) {
-              state = 'collapsed';
-              wrap.classList.remove('is-morphing');
-              wrap.classList.add('is-collapsed');
-            }
-          }, 340);
-        }
-      } else {
-        if (hideTimer) {
-          clearTimeout(hideTimer);
-          hideTimer = null;
-        }
-        if (state !== 'open') {
-          state = 'open';
-          wrap.classList.remove('is-collapsed');
-          wrap.classList.remove('is-morphing');
-        }
-      }
-    }
-
-    window.addEventListener('scroll', updateNavOnScroll, { passive: true });
-    window.addEventListener('resize', updateNavOnScroll, { passive: true });
-    updateNavOnScroll();
-  })();
+  initDynamicIslandNavbar();
 
   if (document.readyState === 'complete') {
     initAnimations();
