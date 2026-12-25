@@ -242,74 +242,32 @@
     });
   }
 
-  // Continuous scroll-scrubbed Dynamic Island navbar collapse -> centered dotted circle -> smooth hide
+  // Apple-style Spring-Bounce Dynamic Island Navbar (matches user spec)
   function initDynamicIslandNavbar() {
-    const nav = document.querySelector('.navbar');
-    const dot = document.querySelector('.nav-island-dot');
-    if (!nav || !dot) return;
-    const innerEls = nav.querySelectorAll(':scope > .brand, :scope > .nav-links, :scope > .nav-actions');
+    const navbar = document.getElementById('dynamic-navbar');
+    if (!navbar) return;
+    let lastScrollY = window.scrollY || 0;
 
-    const START = 110;
-    const END = 380;
-    const BASE_MAX_W = 1180;
-    let ticking = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        const currentScrollY = window.scrollY || 0;
+        if (currentScrollY > lastScrollY && currentScrollY > 60) {
+          navbar.classList.add('compact');
+        } else if (currentScrollY < lastScrollY) {
+          navbar.classList.remove('compact');
+        }
+        lastScrollY = currentScrollY;
+      },
+      { passive: true }
+    );
 
-    const update = () => {
-      ticking = false;
-      const y = window.scrollY || window.pageYOffset || 0;
-      const p = Math.max(0, Math.min(1, (y - START) / (END - START)));
-
-      // Ease smoothly with gentle cubic curve while preserving partial scroll positions
-      const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-
-      // Shrink pill width continuously toward a centered small circle
-      const vw = Math.min(BASE_MAX_W, Math.max(280, window.innerWidth - 40));
-      const targetW = vw + (44 - vw) * eased;
-      nav.style.maxWidth = `${targetW.toFixed(1)}px`;
-      nav.style.paddingLeft = `${(16 * (1 - eased)).toFixed(1)}px`;
-      nav.style.paddingRight = `${(14 * (1 - eased)).toFixed(1)}px`;
-
-      // Fade inner content out early as island narrows
-      const contentOpacity = Math.max(0, Math.min(1, 1 - p * 2.15));
-      const contentScale = 1 - p * 0.14;
-      innerEls.forEach((el) => {
-        el.style.opacity = contentOpacity.toFixed(3);
-        el.style.transform = `scale(${contentScale.toFixed(3)})`;
-      });
-
-      // Center dotted circle appears during mid-collapse, then gently lifts & hides at p = 1
-      let dotOpacity = 0;
-      let dotScale = 0.4;
-      if (p > 0.25 && p < 0.72) {
-        const t = (p - 0.25) / 0.47;
-        dotOpacity = Math.min(1, t * 1.4);
-        dotScale = 0.5 + 0.5 * Math.min(1, t * 1.2);
-      } else if (p >= 0.72) {
-        const t = (p - 0.72) / 0.28;
-        dotOpacity = Math.max(0, 1 - t);
-        dotScale = 1 - t * 0.45;
+    navbar.addEventListener('click', (e) => {
+      if (navbar.classList.contains('compact')) {
+        e.preventDefault();
+        navbar.classList.remove('compact');
       }
-      dot.style.opacity = dotOpacity.toFixed(3);
-      dot.style.transform = `translate(-50%, -50%) scale(${dotScale.toFixed(3)})`;
-
-      // Smoothly hide the outer capsule during the final stretch
-      const navOpacity = p < 0.68 ? 1 : Math.max(0, 1 - (p - 0.68) / 0.32);
-      const navShiftY = p < 0.6 ? 0 : -((p - 0.6) / 0.4) * 18;
-      nav.style.opacity = navOpacity.toFixed(3);
-      nav.style.transform = `translate3d(0, ${navShiftY.toFixed(1)}px, 0)`;
-      nav.style.pointerEvents = p > 0.85 ? 'none' : 'auto';
-    };
-
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    update();
+    });
   }
 
   applyReleaseToDom();
