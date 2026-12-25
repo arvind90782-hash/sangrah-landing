@@ -43,15 +43,25 @@ body {
     radial-gradient(48rem 30rem at 92% 4%, rgba(96, 49, 50, 0.07), transparent 60%);
 }
 
-/* Navbar */
+/* Navbar — Smooth scroll-collapse to centered dotted circle */
+@keyframes navDotSpin {
+  from { transform: translateY(-6px) scale(0.72) rotate(0deg); }
+  to { transform: translateY(-6px) scale(0.72) rotate(360deg); }
+}
+
 .navbar-wrap {
   position: sticky;
   top: 0;
   z-index: 50;
   padding: 14px 20px 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
 }
 
 .navbar {
+  pointer-events: auto;
+  width: 100%;
   max-width: 1180px;
   margin: 0 auto;
   display: flex;
@@ -62,9 +72,62 @@ body {
   background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--line);
   border-radius: 999px;
   box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transform-origin: center top;
+  transition:
+    max-width 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 420ms ease,
+    background-color 420ms ease,
+    border-color 360ms ease,
+    box-shadow 420ms ease,
+    opacity 460ms ease,
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: max-width, transform, opacity;
+}
+
+.navbar > * {
+  transition: opacity 240ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navbar-wrap.is-collapsed .navbar {
+  max-width: 42px;
+  height: 42px;
+  padding: 0;
+  gap: 0;
+  background: rgba(255, 255, 255, 0.72);
+  border: 2px dashed rgba(96, 49, 50, 0.65);
+  box-shadow: 0 6px 20px rgba(96, 49, 50, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px) scale(0.58);
+}
+
+.navbar-wrap.is-collapsed .navbar > * {
+  opacity: 0;
+  transform: scale(0.65);
+  pointer-events: none;
+}
+
+.navbar-wrap.is-morphing .navbar {
+  max-width: 42px;
+  height: 42px;
+  padding: 0;
+  gap: 0;
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px dashed rgba(96, 49, 50, 0.8);
+  box-shadow: 0 6px 20px rgba(96, 49, 50, 0.16);
+  opacity: 1;
+  transform: translateY(0) scale(0.85);
+}
+
+.navbar-wrap.is-morphing .navbar > * {
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
 }
 
 .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; flex-shrink: 0; }
@@ -138,47 +201,10 @@ body {
 
 /* Hero */
 .hero-grid {
-  position: relative;
   display: grid;
   grid-template-columns: 1.15fr 0.95fr;
   gap: 28px;
   align-items: stretch;
-  transform-origin: center center;
-}
-
-/* Smooth dotted-circle scroll-collapse indicator */
-.hero-collapse-ring {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 112px;
-  height: 112px;
-  margin-left: -56px;
-  margin-top: -56px;
-  border-radius: 50%;
-  border: 2.5px dashed rgba(96, 49, 50, 0.55);
-  box-shadow: 0 0 0 8px rgba(215, 181, 109, 0.14);
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  pointer-events: none;
-  z-index: 6;
-  opacity: 0;
-  transform: scale(0.35);
-  will-change: transform, opacity;
-}
-
-.hero-collapse-ring::after {
-  content: '';
-  position: absolute;
-  inset: 14px;
-  border-radius: 50%;
-  border: 1.5px dotted rgba(215, 181, 109, 0.85);
-}
-
-.hero-content,
-.hero-media-card {
-  will-change: transform, opacity;
 }
 
 .hero-content {

@@ -220,54 +220,6 @@
       });
     });
 
-    // Smooth hero -> center dotted circle collapse on scroll (reversible!)
-    const heroGrid = document.querySelector('.hero-grid');
-    if (heroGrid) {
-      const heroTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: heroGrid,
-          start: 'top top+=84',
-          end: 'bottom top+=60',
-          scrub: 0.75,
-        },
-      });
-
-      heroTl.to(
-        '.hero-content',
-        {
-          scale: 0.72,
-          x: 70,
-          y: 26,
-          opacity: 0,
-          ease: 'power2.inOut',
-        },
-        0
-      );
-      heroTl.to(
-        '.hero-media-card',
-        {
-          scale: 0.72,
-          x: -70,
-          y: 26,
-          borderRadius: '999px',
-          opacity: 0,
-          ease: 'power2.inOut',
-        },
-        0
-      );
-      heroTl.fromTo(
-        '.hero-collapse-ring',
-        { scale: 0.4, opacity: 0, rotate: 0 },
-        { scale: 1.08, opacity: 1, rotate: 110, duration: 0.45, ease: 'power2.out' },
-        0.12
-      );
-      heroTl.to(
-        '.hero-collapse-ring',
-        { scale: 0.08, opacity: 0, rotate: 240, duration: 0.45, ease: 'power2.in' },
-        0.58
-      );
-    }
-
     // Smooth card-by-card fade-up scrolling
     gsap.utils.toArray('.anim-card').forEach((card, i) => {
       const isHeroEl = Boolean(card.closest('.hero-grid'));
@@ -294,6 +246,52 @@
   fetchLatestRelease();
   syncLivePortalMedia();
   splitWordsForReveal();
+
+  // Smooth scroll-linked Navbar -> centered dotted circle -> hide below Hero
+  (function initNavbarMorph() {
+    const wrap = document.querySelector('.navbar-wrap');
+    const hero = document.querySelector('.hero-grid');
+    if (!wrap || !hero) return;
+
+    let state = 'open'; // 'open' | 'morphing' | 'collapsed'
+    let hideTimer = null;
+
+    function updateNavOnScroll() {
+      const heroBottom = hero.offsetTop + hero.offsetHeight;
+      const y = window.scrollY || window.pageYOffset || 0;
+      const thresholdMorph = Math.max(220, heroBottom - 160);
+
+      if (y > thresholdMorph) {
+        if (state === 'open') {
+          state = 'morphing';
+          wrap.classList.add('is-morphing');
+          wrap.classList.remove('is-collapsed');
+          if (hideTimer) clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => {
+            if ((window.scrollY || window.pageYOffset || 0) > thresholdMorph) {
+              state = 'collapsed';
+              wrap.classList.remove('is-morphing');
+              wrap.classList.add('is-collapsed');
+            }
+          }, 340);
+        }
+      } else {
+        if (hideTimer) {
+          clearTimeout(hideTimer);
+          hideTimer = null;
+        }
+        if (state !== 'open') {
+          state = 'open';
+          wrap.classList.remove('is-collapsed');
+          wrap.classList.remove('is-morphing');
+        }
+      }
+    }
+
+    window.addEventListener('scroll', updateNavOnScroll, { passive: true });
+    window.addEventListener('resize', updateNavOnScroll, { passive: true });
+    updateNavOnScroll();
+  })();
 
   if (document.readyState === 'complete') {
     initAnimations();
