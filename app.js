@@ -220,6 +220,54 @@
       });
     });
 
+    // Smooth hero -> center dotted circle collapse on scroll (reversible!)
+    const heroGrid = document.querySelector('.hero-grid');
+    if (heroGrid) {
+      const heroTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: heroGrid,
+          start: 'top top+=84',
+          end: 'bottom top+=60',
+          scrub: 0.75,
+        },
+      });
+
+      heroTl.to(
+        '.hero-content',
+        {
+          scale: 0.72,
+          x: 70,
+          y: 26,
+          opacity: 0,
+          ease: 'power2.inOut',
+        },
+        0
+      );
+      heroTl.to(
+        '.hero-media-card',
+        {
+          scale: 0.72,
+          x: -70,
+          y: 26,
+          borderRadius: '999px',
+          opacity: 0,
+          ease: 'power2.inOut',
+        },
+        0
+      );
+      heroTl.fromTo(
+        '.hero-collapse-ring',
+        { scale: 0.4, opacity: 0, rotate: 0 },
+        { scale: 1.08, opacity: 1, rotate: 110, duration: 0.45, ease: 'power2.out' },
+        0.12
+      );
+      heroTl.to(
+        '.hero-collapse-ring',
+        { scale: 0.08, opacity: 0, rotate: 240, duration: 0.45, ease: 'power2.in' },
+        0.58
+      );
+    }
+
     // Smooth card-by-card fade-up scrolling
     gsap.utils.toArray('.anim-card').forEach((card, i) => {
       const isHeroEl = Boolean(card.closest('.hero-grid'));
