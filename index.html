@@ -13,27 +13,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <!-- Smooth Gemini Aurora Mouse Pointer Elements (desktop only) -->
-    <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
-    <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
-
-    <!-- Subtle ambient top wash -->
     <div class="ambient-bg" aria-hidden="true"></div>
 
-    <!-- Floating Top Navbar -->
+    <!-- Clean Floating Navbar -->
     <header class="navbar-wrap">
       <nav class="navbar" aria-label="Primary navigation">
-        <a href="#main-site" class="brand interactive-target">
+        <a href="#top" class="brand">
           <img
             src="assets/images/kvs_emblem.jpg"
             alt="Kendriya Vidyalaya Sangathan Emblem"
-            class="brand-logo"
+            class="brand-logo js-live-logo"
           />
           <div class="brand-text">
             <span class="brand-name">संग्रह <span class="brand-en">Sangrah</span></span>
@@ -42,11 +37,10 @@
         </a>
 
         <div class="nav-links">
-          <a href="#main-site" class="interactive-target">Overview</a>
-          <a href="#features" class="interactive-target">Features</a>
-          <a href="#subjects" class="interactive-target">Notebooks</a>
-          <a href="#how-to-install" class="interactive-target">Install</a>
-          <a href="#developer" class="interactive-target">Developer</a>
+          <a href="#features">Features</a>
+          <a href="#subjects">Notebooks</a>
+          <a href="#install">Install</a>
+          <a href="#developer">Developer</a>
         </div>
 
         <div class="nav-actions">
@@ -54,560 +48,387 @@
             href="https://sangrah-portal.vercel.app"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn-ghost interactive-target"
+            class="btn btn-ghost"
           >
             Open Web
           </a>
           <a
-            href="https://github.com/arvind90782-hash/Sangrah-app/releases/download/v1.0.19/Sangrah-v1.0.19.apk"
-            download="Sangrah-v1.0.19.apk"
-            class="btn btn-primary btn-glow interactive-target js-apk-download"
+            href="https://github.com/arvind90782-hash/Sangrah-app/releases/download/v1.0.22/Sangrah-v1.0.22.apk"
+            download="Sangrah-v1.0.22.apk"
+            class="btn btn-primary js-apk-download"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <polyline points="7 10 12 15 17 10" />
               <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
-            <span class="js-nav-btn-text">Get APK</span>
+            <span>Get APK</span>
           </a>
         </div>
       </nav>
     </header>
 
-    <!-- =========================================================
-         3D GSAP SCROLL-TRIGGERED INTRO EXPERIENCE (GEMINI AURORA)
-         ========================================================= -->
-    <section id="story-stage" class="story-stage" aria-label="Interactive Sangrah Welcome">
-      <div class="story-sticky">
-        <!-- Expanding Dot -> Full-Screen Gemini Aurora Circle -->
-        <div class="aurora-dot-layer" aria-hidden="true">
-          <div class="aurora-orbit aurora-orbit-top"></div>
-          <div class="aurora-orbit aurora-orbit-bottom"></div>
-          <div class="aurora-orbit aurora-orbit-mid"></div>
-          <div id="intro-dot" class="intro-dot"></div>
-        </div>
-
-        <!-- ACT 1: iPhone-style word-by-word Namashkar -->
-        <div class="story-act story-act-1">
-          <div class="story-badge">
-            <span class="gemini-spark" aria-hidden="true"></span>
-            <span>PM SHRI KV New Cantt · Class 5E</span>
+    <main id="top" class="page">
+      <!-- BOLD EDITORIAL HERO -->
+      <section class="hero-grid" aria-label="Hero showcase">
+        <div class="hero-content">
+          <div class="eyebrow anim-card">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>PM SHRI KV New Cantt, Prayagraj · Class 5E</span>
           </div>
 
-          <h1 class="story-greeting">
-            <span class="word-3d js-s1-word">Namashkar</span>
-            <span class="word-3d gemini-text js-s1-word js-visitor-name">Dost</span><span class="word-3d gemini-text js-s1-word">!</span>
+          <h1 class="hero-title anim-words">
+            Every Class 5E Notebook, Perfectly Organized.
           </h1>
 
-          <p class="story-sub-line">
-            <span class="word-3d js-s1-sub">Your</span>
-            <span class="word-3d js-s1-sub">Class 5E</span>
-            <span class="word-3d js-s1-sub">notebooks,</span>
-            <span class="word-3d js-s1-sub">reimagined</span>
-            <span class="word-3d js-s1-sub">for</span>
-            <span class="word-3d js-s1-sub">App &amp; Web.</span>
-          </p>
-        </div>
-
-        <!-- ACT 2: Full-Screen Iris Circle Bridge -->
-        <div class="story-act story-act-2">
-          <div class="iris-center-copy">
-            <span class="iris-kicker js-s2-item">ONE UNIFIED PLATFORM</span>
-            <h2 class="iris-title js-s2-item">
-              Introducing <span class="gemini-text-light">संग्रह Sangrah</span>
-            </h2>
-            <p class="iris-sub js-s2-item">
-              App &amp; Website working together in real time.
-            </p>
-          </div>
-        </div>
-
-        <!-- ACT 3: 3D Floating App & Website Showcase -->
-        <div class="story-act story-act-3">
-          <div class="showcase-3d-grid">
-            <div class="showcase-3d-card interactive-target tilt-card js-s3-card-left">
-              <div class="showcase-top">
-                <img src="assets/images/kvs_emblem.jpg" alt="Sangrah App Emblem" class="showcase-logo" />
-                <div>
-                  <span class="showcase-pill">Android App</span>
-                  <h3>Sangrah Mobile</h3>
-                </div>
-              </div>
-              <div class="showcase-img-wrap">
-                <img src="assets/images/upload_preview.webp" alt="Sangrah App Preview" class="showcase-img" />
-              </div>
-              <p>Snap up to 60 notebook pages, read smoothly, and get instant class updates.</p>
-              <a
-                href="https://github.com/arvind90782-hash/Sangrah-app/releases/download/v1.0.19/Sangrah-v1.0.19.apk"
-                download="Sangrah-v1.0.19.apk"
-                class="showcase-action js-apk-download"
-              >
-                Download APK (<span class="js-apk-version">v1.0.19</span>) →
-              </a>
-            </div>
-
-            <div class="showcase-3d-card interactive-target tilt-card js-s3-card-right">
-              <div class="showcase-top">
-                <img src="assets/images/kvs_emblem.jpg" alt="Sangrah Web Portal Emblem" class="showcase-logo" />
-                <div>
-                  <span class="showcase-pill pill-blue">Web Portal</span>
-                  <h3>sangrah-portal.vercel.app</h3>
-                </div>
-              </div>
-              <div class="showcase-img-wrap">
-                <img src="assets/images/user_school_hero.png" alt="KV New Cantt Prayagraj" class="showcase-img" />
-              </div>
-              <p>Open on any laptop, tablet, or phone — same chapters, continuous pages, 1-tap PDF.</p>
-              <a
-                href="https://sangrah-portal.vercel.app"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="showcase-action action-blue"
-              >
-                Launch Website ↗
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- ACT 4: Thanks Moment -->
-        <div class="story-act story-act-4">
-          <div class="thanks-wrap">
-            <span class="thanks-spark" aria-hidden="true">✦</span>
-            <h2 class="thanks-title">
-              <span class="word-3d js-s4-word">Thanks</span>
-              <span class="word-3d js-s4-word">for</span>
-              <span class="word-3d gemini-text-light js-s4-word">exploring</span>
-              <span class="word-3d gemini-text-light js-s4-word">Sangrah.</span>
-            </h2>
-            <p class="thanks-sub js-s4-sub">
-              Crafted with care for Class 5E by <strong>Nishant Singh</strong>.
-            </p>
-          </div>
-        </div>
-
-        <!-- Thin Scroll Progress Line -->
-        <div class="story-progress-track" aria-hidden="true">
-          <div id="story-progress-fill" class="story-progress-fill"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         NORMAL CLEAN LIGHT BENTO WEBSITE (WITH GSAP SCROLL FX)
-         ========================================================= -->
-    <main id="main-site" class="page">
-      <!-- HERO BENTO GRID -->
-      <section class="hero-bento" aria-label="Hero showcase">
-        <article class="bento-card tilt-card hero-main gsap-card">
-          <div class="eyebrow">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>Class 5E · PM SHRI KV New Cantt, Prayagraj</span>
-          </div>
-
-          <h2 class="hero-title">
-            Your Class 5E Digital Notebook,<br />
-            <span class="gemini-text-maroon">on App &amp; Web.</span>
-          </h2>
-
-          <p class="hero-subtitle">
-            Browse neat subject-wise notebook pages, download full chapter PDFs, upload daily classwork photos in seconds, and stay synced — clean, fast, and built for our class.
+          <p class="hero-lead anim-card">
+            Browse neat subject-wise pages, export full chapter PDFs, upload up to 60 photos in one go, and stay synced live across the Android App and Web Portal.
           </p>
 
-          <div class="hero-cta-row">
+          <div class="hero-actions anim-card">
             <a
-              href="https://github.com/arvind90782-hash/Sangrah-app/releases/download/v1.0.19/Sangrah-v1.0.19.apk"
-              download="Sangrah-v1.0.19.apk"
-              class="btn btn-primary btn-glow btn-lg interactive-target js-apk-download"
+              href="https://github.com/arvind90782-hash/Sangrah-app/releases/download/v1.0.22/Sangrah-v1.0.22.apk"
+              download="Sangrah-v1.0.22.apk"
+              class="btn btn-primary btn-lg js-apk-download"
             >
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
               <span>Download Android App</span>
-              <span class="btn-meta js-apk-version">v1.0.19</span>
+              <span class="btn-badge js-apk-version">v1.0.22</span>
             </a>
 
             <a
               href="https://sangrah-portal.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-secondary btn-lg interactive-target"
+              class="btn btn-secondary btn-lg"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" />
                 <line x1="2" y1="12" x2="22" y2="12" />
                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
               </svg>
-              <span>Launch Web Portal</span>
+              <span>Open Web Portal</span>
             </a>
           </div>
 
-          <div class="hero-meta-strip">
-            <span class="meta-chip">Direct APK · No redirect</span>
-            <span class="meta-chip js-apk-size">19.7 MB</span>
-            <span class="meta-chip js-apk-date">Latest Release</span>
-            <span class="meta-chip">Free for Class 5E</span>
+          <div class="hero-meta anim-card">
+            <span class="meta-pill">Direct APK Download</span>
+            <span class="meta-pill js-apk-size">19.7 MB</span>
+            <span class="meta-pill js-apk-date">Auto-Synced</span>
+            <span class="meta-pill">Free for Class 5E</span>
           </div>
-        </article>
+        </div>
 
-        <article class="bento-card tilt-card hero-visual gsap-card">
+        <div class="hero-media-card anim-card">
           <img
             src="assets/images/user_school_hero.png"
-            alt="PM SHRI Kendriya Vidyalaya New Cantt Prayagraj Campus"
-            class="fill-img gsap-parallax"
+            alt="PM SHRI KV New Cantt Prayagraj"
+            class="hero-photo js-live-hero"
           />
-          <div class="img-overlay-bottom">
-            <div class="school-pill">
-              <img
-                src="assets/images/kvs_emblem.jpg"
-                alt="KVS Logo"
-                class="school-pill-logo"
-              />
-              <div>
-                <strong>KV New Cantt, Prayagraj</strong>
-                <span>तत् त्वं पूषन् अपावृणु</span>
-              </div>
+          <div class="hero-media-shade"></div>
+          <div class="school-chip">
+            <img
+              src="assets/images/kvs_emblem.jpg"
+              alt="KVS Emblem"
+              class="school-chip-logo js-live-logo"
+            />
+            <div>
+              <strong>KV New Cantt, Prayagraj</strong>
+              <span>तत् त्वं पूषन् अपावृणु</span>
             </div>
           </div>
-        </article>
+        </div>
+      </section>
 
-        <article class="bento-card tilt-card bento-mint release-card gsap-card">
-          <div class="card-kicker">LATEST ANDROID BUILD</div>
-          <div class="release-version-row">
-            <span class="release-ver js-apk-version-big">v1.0.19</span>
-            <span class="live-badge">Live</span>
+      <!-- LIVE RELEASE & PLATFORM STRIP -->
+      <section class="highlights-row" aria-label="Highlights">
+        <article class="glass-card anim-card">
+          <span class="kicker">LATEST ANDROID RELEASE</span>
+          <div class="ver-row">
+            <strong class="ver-big js-apk-version">v1.0.22</strong>
+            <span class="live-dot-pill">Live</span>
           </div>
-          <p class="card-desc">
-            Always points straight to the newest APK published on GitHub Releases. Tap once to download immediately.
-          </p>
+          <p class="muted">Updates automatically every time a new APK is published on GitHub Releases.</p>
           <a
-            href="https://github.com/arvind90782-hash/Sangrah-app/releases/download/v1.0.19/Sangrah-v1.0.19.apk"
-            download="Sangrah-v1.0.19.apk"
-            class="inline-download-link interactive-target js-apk-download"
+            href="https://github.com/arvind90782-hash/Sangrah-app/releases/download/v1.0.22/Sangrah-v1.0.22.apk"
+            download="Sangrah-v1.0.22.apk"
+            class="text-link js-apk-download"
           >
-            Direct download (<span class="js-apk-name">Sangrah-v1.0.19.apk</span>) →
+            Download <span class="js-apk-name">Sangrah-v1.0.22.apk</span> →
           </a>
         </article>
 
-        <article class="bento-card tilt-card bento-lavender web-card gsap-card">
-          <div class="card-kicker">USE IN ANY BROWSER</div>
-          <h3 class="card-title-sm">Sangrah Web Portal</h3>
-          <p class="card-desc">
-            No install needed on laptop, tablet, or desktop. Same notebooks, daily work, and PDF reader.
-          </p>
+        <article class="glass-card anim-card">
+          <span class="kicker">WEB PORTAL</span>
+          <h3 class="card-h3">sangrah-portal.vercel.app</h3>
+          <p class="muted">Instant access on laptops, tablets, and desktops — no installation required.</p>
           <a
             href="https://sangrah-portal.vercel.app"
             target="_blank"
             rel="noopener noreferrer"
-            class="portal-url-pill interactive-target"
+            class="text-link"
           >
-            <span>sangrah-portal.vercel.app</span>
-            <span aria-hidden="true">↗</span>
+            Launch Website ↗
           </a>
         </article>
 
-        <article class="bento-card tilt-card bento-sand stats-card gsap-card">
-          <div class="stat-item">
-            <span class="stat-num js-counter" data-target="60">60</span>
-            <span class="stat-label">Pages per upload</span>
+        <article class="glass-card stats-strip anim-card">
+          <div>
+            <strong>60</strong>
+            <span>Pages / upload</span>
           </div>
-          <div class="stat-divider" aria-hidden="true"></div>
-          <div class="stat-item">
-            <span class="stat-num">1-Tap</span>
-            <span class="stat-label">Full PDF export</span>
+          <div class="v-line" aria-hidden="true"></div>
+          <div>
+            <strong>1-Tap</strong>
+            <span>A4 PDF Export</span>
           </div>
-          <div class="stat-divider" aria-hidden="true"></div>
-          <div class="stat-item">
-            <span class="stat-num">2×</span>
-            <span class="stat-label">App + Web sync</span>
+          <div class="v-line" aria-hidden="true"></div>
+          <div>
+            <strong>Live</strong>
+            <span>App + Web Sync</span>
           </div>
         </article>
       </section>
 
-      <!-- FEATURES BENTO SECTION -->
-      <section id="features" class="section">
-        <div class="section-head gsap-head">
-          <span class="section-kicker">EVERYTHING INSIDE SANGRAH</span>
-          <h2 class="section-title">Designed for everyday classwork, minus the clutter</h2>
-          <p class="section-sub">
-            Whether a student missed a day or wants to revise before exams, Sangrah keeps every subject page organised in order.
+      <!-- SYNCED SUBJECT NOTEBOOKS (Pulled live from Sangrah Portal app-config) -->
+      <section id="subjects" class="section">
+        <div class="section-head">
+          <span class="kicker anim-card">CLASS 5E NOTEBOOKS</span>
+          <h2 class="section-title anim-words">All six subjects, synced directly with Sangrah.</h2>
+          <p class="section-sub anim-card">
+            Subject cover images stay automatically matched with what is live on the Sangrah portal.
           </p>
         </div>
 
-        <div class="features-bento">
-          <article class="bento-card tilt-card feature-wide gsap-card">
-            <div class="feature-copy">
-              <div class="icon-badge badge-maroon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                  <circle cx="12" cy="13" r="4" />
-                </svg>
-              </div>
-              <h3 class="card-title">Fast Multi-Page Upload</h3>
-              <p class="card-desc">
-                Select up to 60 notebook photos or snap directly with your phone camera. Automatic compression and smart chunked uploading keep every page fast and reliable.
-              </p>
-              <div class="tag-row">
-                <span>Camera Capture</span>
-                <span>Batch Upload</span>
-                <span>Auto Page Numbers</span>
-              </div>
-            </div>
-            <div class="feature-media">
-              <img
-                src="assets/images/upload_preview.webp"
-                alt="Sangrah notebook photo upload showcase"
-                class="feature-img gsap-parallax"
-              />
-            </div>
-          </article>
-
-          <article class="bento-card tilt-card bento-sky gsap-card">
-            <div class="icon-badge badge-blue">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-              </svg>
-            </div>
-            <h3 class="card-title">Clear Notebook Reader &amp; PDF</h3>
-            <p class="card-desc">
-              Read page by page or in continuous scroll mode, then export a clean A4 PDF of the full chapter or subject in one tap.
-            </p>
-          </article>
-
-          <article class="bento-card tilt-card bento-lavender gsap-card">
-            <div class="icon-badge badge-purple">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
-                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
-                <path d="M4 22h16" />
-                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
-                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
-                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
-              </svg>
-            </div>
-            <h3 class="card-title">Privacy-Safe Scoreboard</h3>
-            <p class="card-desc">
-              Celebrate neat handwriting and regular contributors while keeping student email addresses and personal details private.
-            </p>
-          </article>
-
-          <article class="bento-card tilt-card media-feature gsap-card">
-            <img
-              src="assets/images/kvs_campus.jpg"
-              alt="Kendriya Vidyalaya Campus"
-              class="fill-img gsap-parallax"
-            />
-            <div class="img-overlay-bottom">
-              <span class="overlay-chip">Built exclusively for Class 5E</span>
-            </div>
-          </article>
-
-          <article class="bento-card tilt-card bento-mint gsap-card">
-            <div class="icon-badge badge-green">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
-                <path d="M21 3v5h-5" />
-              </svg>
-            </div>
-            <h3 class="card-title">Real-Time App &amp; Web Sync</h3>
-            <p class="card-desc">
-              Every approved chapter, reordered page, notice banner, and live update reflects instantly across both the Android app and the web portal.
-            </p>
-          </article>
-
-          <article class="bento-card tilt-card feature-wide feature-reverse gsap-card">
-            <div class="feature-copy">
-              <div class="icon-badge badge-gold">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="3" width="18" height="18" rx="3" />
-                  <path d="M3 9h18" />
-                  <path d="M9 21V9" />
-                </svg>
-              </div>
-              <h3 class="card-title">Continuous Chapter Organisation</h3>
-              <p class="card-desc">
-                One clean hierarchy: Subject → Chapter → Notebook Pages. Page numbers stay continuous across chapters so missing work is always easy to spot and fill.
-              </p>
-              <div class="tag-row">
-                <span>Google Sign-In</span>
-                <span>In-App Updates</span>
-                <span>Custom Themes</span>
-              </div>
-            </div>
-            <div class="feature-media">
-              <img
-                src="assets/images/archive_books.jpg"
-                alt="Organized Class 5E notebooks archive"
-                class="feature-img gsap-parallax"
-              />
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- SUBJECTS SHOWCASE -->
-      <section id="subjects" class="section">
-        <div class="section-head gsap-head">
-          <span class="section-kicker">CLASS 5E NOTEBOOKS</span>
-          <h2 class="section-title">Every subject, neatly organised</h2>
-        </div>
-
         <div class="subjects-grid">
-          <article class="subject-card tilt-card interactive-target gsap-subject">
-            <img src="assets/subjects/eng.jpg" alt="English Notebook" class="subject-img" />
-            <div class="subject-overlay">
+          <a href="https://sangrah-portal.vercel.app" target="_blank" rel="noopener noreferrer" class="subject-card anim-card" data-subject="ENG">
+            <img
+              src="https://sangrah-portal.vercel.app/api/app-config/media?path=cms%2F8fae18f3-0af4-4a2a-81dd-2fc9c95fbdf0.jpg"
+              data-fallback="assets/subjects/eng.jpg"
+              alt="English Notebook"
+              class="subject-img"
+            />
+            <div class="subject-shade"></div>
+            <div class="subject-meta">
               <span class="subject-code">ENG</span>
               <h3>English</h3>
             </div>
-          </article>
+          </a>
 
-          <article class="subject-card tilt-card interactive-target gsap-subject">
-            <img src="assets/subjects/evs.jpg" alt="EVS / TWAU Notebook" class="subject-img" />
-            <div class="subject-overlay">
+          <a href="https://sangrah-portal.vercel.app" target="_blank" rel="noopener noreferrer" class="subject-card anim-card" data-subject="EVS">
+            <img
+              src="https://sangrah-portal.vercel.app/api/app-config/media?path=cms%2F9ed84548-858c-4262-ac18-e84ed938e98a.jpg"
+              data-fallback="assets/subjects/evs.jpg"
+              alt="EVS / TWAU Notebook"
+              class="subject-img"
+            />
+            <div class="subject-shade"></div>
+            <div class="subject-meta">
               <span class="subject-code">EVS</span>
               <h3>EVS / TWAU</h3>
             </div>
-          </article>
+          </a>
 
-          <article class="subject-card tilt-card interactive-target gsap-subject">
-            <img src="assets/images/notebook_desk.jpg" alt="Hindi Notebook" class="subject-img" />
-            <div class="subject-overlay">
+          <a href="https://sangrah-portal.vercel.app" target="_blank" rel="noopener noreferrer" class="subject-card anim-card" data-subject="HIN">
+            <img
+              src="https://sangrah-portal.vercel.app/api/app-config/media?path=cms%2F937560cc-7985-48df-bb2e-727226c1a80a.jpg"
+              data-fallback="assets/images/notebook_desk.jpg"
+              alt="Hindi Notebook"
+              class="subject-img"
+            />
+            <div class="subject-shade"></div>
+            <div class="subject-meta">
               <span class="subject-code">HIN</span>
               <h3>Hindi</h3>
             </div>
-          </article>
+          </a>
 
-          <article class="subject-card tilt-card interactive-target gsap-subject">
-            <img src="assets/subjects/mat.jpg" alt="Mathematics Notebook" class="subject-img" />
-            <div class="subject-overlay">
+          <a href="https://sangrah-portal.vercel.app" target="_blank" rel="noopener noreferrer" class="subject-card anim-card" data-subject="MAT">
+            <img
+              src="https://sangrah-portal.vercel.app/api/app-config/media?path=cms%2F67d623c9-3d8d-48dc-a0e5-def194fe0d29.jpg"
+              data-fallback="assets/subjects/mat.jpg"
+              alt="Mathematics Notebook"
+              class="subject-img"
+            />
+            <div class="subject-shade"></div>
+            <div class="subject-meta">
               <span class="subject-code">MAT</span>
               <h3>Mathematics</h3>
             </div>
-          </article>
+          </a>
 
-          <article class="subject-card tilt-card interactive-target gsap-subject">
-            <img src="assets/subjects/cmp.jpg" alt="Computer Notebook" class="subject-img" />
-            <div class="subject-overlay">
+          <a href="https://sangrah-portal.vercel.app" target="_blank" rel="noopener noreferrer" class="subject-card anim-card" data-subject="CMP">
+            <img
+              src="https://sangrah-portal.vercel.app/api/app-config/media?path=cms%2F4a3c2e6b-8036-4974-8b15-cebc8e3fa247.jpg"
+              data-fallback="assets/subjects/cmp.jpg"
+              alt="Computer Notebook"
+              class="subject-img"
+            />
+            <div class="subject-shade"></div>
+            <div class="subject-meta">
               <span class="subject-code">CMP</span>
               <h3>Computer</h3>
+            </div>
+          </a>
+
+          <a href="https://sangrah-portal.vercel.app" target="_blank" rel="noopener noreferrer" class="subject-card anim-card" data-subject="MUS">
+            <img
+              src="https://sangrah-portal.vercel.app/api/app-config/media?path=cms%2Fd53482a0-84e6-4011-adba-142d74bdff41.jpg"
+              data-fallback="assets/images/kvs_campus.jpg"
+              alt="Music Notebook"
+              class="subject-img"
+            />
+            <div class="subject-shade"></div>
+            <div class="subject-meta">
+              <span class="subject-code">MUS</span>
+              <h3>Music</h3>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- FEATURES GRID -->
+      <section id="features" class="section">
+        <div class="section-head">
+          <span class="kicker anim-card">BUILT FOR REAL CLASSROOM USE</span>
+          <h2 class="section-title anim-words">Fast, clean, and effortless on every device.</h2>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card feature-span-2 anim-card">
+            <div class="feature-copy">
+              <span class="icon-chip">01</span>
+              <h3>60-Page Upload with Built-In Cropping</h3>
+              <p class="muted">
+                Capture straight from camera or pick up to 60 photos from gallery. Crop, zoom, rotate any page, and upload reliably with smart compression.
+              </p>
+            </div>
+            <div class="feature-thumb">
+              <img src="assets/images/upload_preview.webp" alt="Upload preview" />
+            </div>
+          </article>
+
+          <article class="feature-card anim-card">
+            <span class="icon-chip">02</span>
+            <h3>Reader &amp; 1-Tap PDF</h3>
+            <p class="muted">
+              Flip page by page or read continuously, then download a crisp A4 PDF of the full notebook chapter.
+            </p>
+          </article>
+
+          <article class="feature-card anim-card">
+            <span class="icon-chip">03</span>
+            <h3>Circle Avatar &amp; Scoreboard</h3>
+            <p class="muted">
+              Crop your profile photo with a live circular preview and celebrate top contributors while keeping emails private.
+            </p>
+          </article>
+
+          <article class="feature-card feature-span-2 feature-rev anim-card">
+            <div class="feature-copy">
+              <span class="icon-chip">04</span>
+              <h3>Continuous Chapters &amp; Real-Time Sync</h3>
+              <p class="muted">
+                One clear hierarchy — Subject → Chapter → Pages — so page numbers never reset and every approved update syncs instantly between App and Web.
+              </p>
+            </div>
+            <div class="feature-thumb">
+              <img src="assets/images/archive_books.jpg" alt="Organized archive" />
             </div>
           </article>
         </div>
       </section>
 
-      <!-- INSTALL & DUAL PLATFORM BENTO -->
-      <section id="how-to-install" class="section">
-        <div class="install-bento">
-          <article class="bento-card tilt-card install-steps gsap-card">
-            <span class="section-kicker">QUICK INSTALL GUIDE</span>
-            <h2 class="card-title-lg">Start using Sangrah in 3 simple steps</h2>
-            <ol class="steps-list">
+      <!-- INSTALL SECTION -->
+      <section id="install" class="section">
+        <div class="install-grid">
+          <article class="glass-card install-left anim-card">
+            <span class="kicker">QUICK SETUP</span>
+            <h2 class="section-title-sm anim-words">Install the Android app in seconds.</h2>
+            <ol class="steps">
               <li>
                 <span class="step-num">1</span>
                 <div>
-                  <strong>Tap “Download Android App”</strong>
-                  <p>The latest verified APK downloads directly to your phone — no redirect page.</p>
+                  <strong>Tap Download Android App</strong>
+                  <p class="muted">The latest APK downloads directly from GitHub Releases — zero redirect pages.</p>
                 </div>
               </li>
               <li>
                 <span class="step-num">2</span>
                 <div>
-                  <strong>Open the downloaded APK</strong>
-                  <p>If Android asks for permission to install from your browser, tap “Allow” once.</p>
+                  <strong>Open &amp; Allow Install</strong>
+                  <p class="muted">If Android asks permission for your browser once, tap “Allow” and install.</p>
                 </div>
               </li>
               <li>
                 <span class="step-num">3</span>
                 <div>
-                  <strong>Sign in &amp; open Class 5E</strong>
-                  <p>Use Google Sign-In or your Sangrah account and access every notebook right away.</p>
+                  <strong>Sign in &amp; Open Class 5E</strong>
+                  <p class="muted">Use Google Sign-In or your student account — all notebooks sync instantly.</p>
                 </div>
               </li>
             </ol>
           </article>
 
-          <article class="bento-card tilt-card download-hub gsap-card">
-            <img
-              src="assets/images/kvs_emblem.jpg"
-              alt="KVS Emblem"
-              class="hub-logo float-soft"
-            />
-            <span class="hub-badge">Official Class 5E Release</span>
-            <h3 class="hub-title">Ready to get Sangrah?</h3>
-            <p class="hub-sub">
-              Download the Android APK directly or open the web portal from any device.
+          <article class="download-card anim-card">
+            <img src="assets/images/kvs_emblem.jpg" alt="KVS Logo" class="dl-logo js-live-logo" />
+            <h3>Get Sangrah Today</h3>
+            <p class="muted-light">
+              Direct download of the latest signed Android release, or open straight in your browser.
             </p>
-            <div class="hub-actions">
+            <div class="dl-buttons">
               <a
-                href="https://github.com/arvind90782-hash/Sangrah-app/releases/download/v1.0.19/Sangrah-v1.0.19.apk"
-                download="Sangrah-v1.0.19.apk"
-                class="btn btn-primary btn-glow btn-lg btn-full interactive-target js-apk-download"
+                href="https://github.com/arvind90782-hash/Sangrah-app/releases/download/v1.0.22/Sangrah-v1.0.22.apk"
+                download="Sangrah-v1.0.22.apk"
+                class="btn btn-gold btn-lg btn-full js-apk-download"
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                <span>Download APK (<span class="js-apk-version">v1.0.19</span>)</span>
+                Download APK (<span class="js-apk-version">v1.0.22</span>)
               </a>
               <a
                 href="https://sangrah-portal.vercel.app"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn-secondary btn-lg btn-full interactive-target"
+                class="btn btn-outline-light btn-lg btn-full"
               >
-                <span>Open Web Portal ↗</span>
+                Open Web Portal ↗
               </a>
             </div>
-            <p class="hub-note">
-              Android 8.0+ · <span class="js-apk-size">19.7 MB</span> · Always auto-updated from GitHub Releases
-            </p>
+            <span class="dl-note">Android 8.0+ · <span class="js-apk-size">19.7 MB</span> · Verified Release</span>
           </article>
         </div>
       </section>
 
-      <!-- DEVELOPER HIGHLIGHT BENTO -->
+      <!-- DEVELOPER SECTION (WITH CIRCULAR PHOTO) -->
       <section id="developer" class="section">
-        <article class="bento-card tilt-card developer-card gsap-card">
-          <div class="dev-left">
-            <div class="dev-avatar-wrap">
+        <article class="dev-card anim-card">
+          <div class="dev-identity">
+            <div class="dev-photo-ring">
               <img
-                src="assets/images/kvs_emblem.jpg"
-                alt="Sangrah Developer Badge"
-                class="dev-avatar-img"
+                src="assets/images/nishant_developer.jpg"
+                alt="Nishant Singh — Developer of Sangrah"
+                class="dev-photo"
               />
-              <span class="dev-verified" title="Creator of Sangrah" aria-hidden="true">✓</span>
             </div>
-            <div class="dev-info">
-              <span class="section-kicker">DESIGNED &amp; DEVELOPED BY</span>
-              <h2 class="dev-name">Nishant Singh</h2>
-              <p class="dev-role">
+            <div>
+              <span class="kicker">DESIGNED &amp; DEVELOPED BY</span>
+              <h2 class="dev-name anim-words">Nishant Singh</h2>
+              <p class="muted">
                 Creator of <strong>संग्रह (Sangrah)</strong> — Class 5E Digital Notebook App &amp; Web Portal, PM SHRI KV New Cantt, Prayagraj.
               </p>
             </div>
           </div>
 
-          <div class="dev-contact-box">
-            <div class="contact-label">Direct Contact &amp; Support</div>
-            <div class="contact-phone">+91 9277072409</div>
-            <div class="dev-btn-row">
-              <a href="tel:+919277072409" class="btn btn-primary btn-glow interactive-target">
-                Call Now
-              </a>
-              <a
-                href="https://wa.me/919277072409"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary interactive-target"
-              >
-                WhatsApp
-              </a>
-              <button type="button" class="btn btn-ghost interactive-target js-copy-phone">
-                Copy Number
-              </button>
+          <div class="dev-contact">
+            <span class="kicker">DIRECT CONTACT</span>
+            <div class="dev-phone">+91 9277072409</div>
+            <div class="dev-actions">
+              <a href="tel:+919277072409" class="btn btn-primary">Call Now</a>
+              <a href="https://wa.me/919277072409" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">WhatsApp</a>
+              <button type="button" class="btn btn-ghost js-copy-phone">Copy</button>
             </div>
           </div>
         </article>
@@ -617,29 +438,27 @@
     <footer class="footer">
       <div class="footer-inner">
         <div class="footer-brand">
-          <img src="assets/images/kvs_emblem.jpg" alt="KVS Logo" class="footer-logo" />
+          <img src="assets/images/kvs_emblem.jpg" alt="KVS Logo" class="footer-logo js-live-logo" />
           <div>
             <strong>संग्रह (Sangrah)</strong>
             <span>KV New Cantt Prayagraj · Class 5E</span>
           </div>
         </div>
         <div class="footer-links">
-          <a href="https://sangrah-portal.vercel.app" target="_blank" rel="noopener noreferrer" class="interactive-target">Web Portal</a>
+          <a href="https://sangrah-portal.vercel.app" target="_blank" rel="noopener noreferrer">Web Portal</a>
           <a
-            href="https://github.com/arvind90782-hash/Sangrah-app/releases/download/v1.0.19/Sangrah-v1.0.19.apk"
-            download="Sangrah-v1.0.19.apk"
-            class="interactive-target js-apk-download"
+            href="https://github.com/arvind90782-hash/Sangrah-app/releases/download/v1.0.22/Sangrah-v1.0.22.apk"
+            download="Sangrah-v1.0.22.apk"
+            class="js-apk-download"
           >Download APK</a>
-          <a href="tel:+919277072409" class="interactive-target">Contact: +91 9277072409</a>
+          <a href="tel:+919277072409">+91 9277072409</a>
         </div>
-        <p class="footer-copy">© 2026 संग्रह (Sangrah) · Built with care by Nishant Singh</p>
+        <p class="footer-copy">© 2026 संग्रह (Sangrah) · By Nishant Singh</p>
       </div>
     </footer>
 
-    <!-- Subtle Toast Notification -->
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <!-- GSAP + ScrollTrigger (GPU-composited 3D scroll choreography) -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
     <script src="app.js" defer></script>
