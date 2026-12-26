@@ -1,10 +1,11 @@
 (() => {
   const RELEASE_REPO = 'arvind90782-hash/Sangrah-app';
   const PORTAL_ORIGIN = 'https://sangrah-portal.vercel.app';
-  const FALLBACK_VERSION = 'v1.0.22';
-  const FALLBACK_APK_NAME = 'Sangrah-v1.0.22.apk';
+  const FALLBACK_VERSION = 'v1.0.24';
+  const FALLBACK_APK_NAME = 'Sangrah-v1.0.24.apk';
   const FALLBACK_APK_URL = `https://github.com/${RELEASE_REPO}/releases/download/${FALLBACK_VERSION}/${FALLBACK_APK_NAME}`;
-  const FALLBACK_SIZE_BYTES = 20634988;
+  const FALLBACK_SIZE_BYTES = 20638556;
+  const FALLBACK_PUBLISHED_AT = '2026-12-26T05:02:51Z';
   const CONTACT_PHONE = '+91 9277072409';
 
   const latest = {
@@ -12,7 +13,8 @@
     name: FALLBACK_APK_NAME,
     url: FALLBACK_APK_URL,
     sizeBytes: FALLBACK_SIZE_BYTES,
-    publishedAt: null,
+    publishedAt: FALLBACK_PUBLISHED_AT,
+    notes: [],
   };
 
   function formatBytes(bytes) {
@@ -43,6 +45,23 @@
     toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
   }
 
+  function parseReleaseNotes(body) {
+    if (!body || typeof body !== 'string') return [];
+    return body
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter((line) => /^[-*]\s+/.test(line))
+      .slice(0, 4)
+      .map((line) => {
+        const clean = line.replace(/^[-*]\s+/, '').trim();
+        const boldMatch = clean.match(/^\*\*(.+?)\*\*:?\s*(.*)$/);
+        if (boldMatch) {
+          return { title: boldMatch[1].replace(/:$/, ''), text: boldMatch[2].replace(/\*\*/g, '') };
+        }
+        return { title: '', text: clean.replace(/\*\*/g, '') };
+      });
+  }
+
   function applyReleaseToDom() {
     document.querySelectorAll('.js-apk-download').forEach((link) => {
       link.setAttribute('href', latest.url);
@@ -60,6 +79,21 @@
     document.querySelectorAll('.js-apk-date').forEach((el) => {
       el.textContent = formatDate(latest.publishedAt);
     });
+    if (latest.notes.length) {
+      document.querySelectorAll('.js-release-notes').forEach((list) => {
+        list.textContent = '';
+        latest.notes.forEach((item) => {
+          const li = document.createElement('li');
+          if (item.title) {
+            const strong = document.createElement('strong');
+            strong.textContent = `${item.title}: `;
+            li.appendChild(strong);
+          }
+          li.appendChild(document.createTextNode(item.text.replace(/`/g, '')));
+          list.appendChild(li);
+        });
+      });
+    }
   }
 
   // Always auto-fetch latest GitHub Release (no-store so new releases show up instantly!)
@@ -83,7 +117,8 @@
         latest.name = apkAsset.name;
         latest.url = apkAsset.browser_download_url;
         latest.sizeBytes = apkAsset.size || FALLBACK_SIZE_BYTES;
-        latest.publishedAt = data.published_at || null;
+        latest.publishedAt = data.published_at || FALLBACK_PUBLISHED_AT;
+        latest.notes = parseReleaseNotes(data.body);
         applyReleaseToDom();
       }
     } catch {

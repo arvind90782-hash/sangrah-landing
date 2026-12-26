@@ -267,6 +267,17 @@ body {
   box-shadow: 0 0 0 4px rgba(23, 128, 60, 0.16);
 }
 
+.beta-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--maroon);
+  color: #fff;
+}
+
 .hero-title {
   margin: 0 0 18px;
   font-family: var(--font-display);
@@ -427,6 +438,48 @@ body {
 .feature-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .icon-chip { width: fit-content; font-family: var(--font-display); font-size: 0.78rem; font-weight: 800; color: var(--maroon); background: var(--maroon-soft); padding: 4px 10px; border-radius: 999px; }
 
+.whats-new-card {
+  margin-top: 18px;
+  background: linear-gradient(135deg, #ffffff 0%, #faf5ee 100%);
+  border: 1px solid rgba(96, 49, 50, 0.14);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  box-shadow: var(--shadow-sm);
+}
+.whats-new-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.whats-new-head h3 {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.release-notes-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+  color: var(--ink-muted);
+  font-size: 0.91rem;
+}
+.release-notes-list li strong { color: var(--ink); }
+.feature-card code,
+.release-notes-list code {
+  font-size: 0.84em;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--maroon-soft);
+  color: var(--maroon);
+}
+
 /* Install Grid */
 .install-grid { display: grid; grid-template-columns: 1.2fr 0.9fr; gap: 18px; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
@@ -521,7 +574,8 @@ body {
 
 @media (max-width: 720px) {
   .nav-links, .nav-actions .btn-ghost { display: none; }
-  .highlights-row, .subjects-grid, .features-grid { grid-template-columns: 1fr; }
+  .highlights-row, .subjects-grid, .features-grid, .release-notes-list { grid-template-columns: 1fr; }
+  .whats-new-head { flex-direction: column; align-items: flex-start; }
   .feature-span-2, .feature-rev { grid-column: span 1; grid-template-columns: 1fr; }
   .subject-card { height: 210px; }
   .hero-actions .btn { width: 100%; }
