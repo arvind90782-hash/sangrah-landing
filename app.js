@@ -1,11 +1,11 @@
 (() => {
   const RELEASE_REPO = 'arvind90782-hash/Sangrah-app';
   const PORTAL_ORIGIN = 'https://sangrah-portal.vercel.app';
-  const FALLBACK_VERSION = 'v1.0.25';
-  const FALLBACK_APK_NAME = 'Sangrah-v1.0.25.apk';
+  const FALLBACK_VERSION = 'v1.0.24';
+  const FALLBACK_APK_NAME = 'Sangrah-v1.0.24.apk';
   const FALLBACK_APK_URL = `https://github.com/${RELEASE_REPO}/releases/download/${FALLBACK_VERSION}/${FALLBACK_APK_NAME}`;
-  const FALLBACK_SIZE_BYTES = 20638552;
-  const FALLBACK_PUBLISHED_AT = '2026-12-26T06:43:00Z';
+  const FALLBACK_SIZE_BYTES = 20638556;
+  const FALLBACK_PUBLISHED_AT = '2026-12-26T05:02:51Z';
   const CONTACT_PHONE = '+91 9277072409';
 
   const latest = {
